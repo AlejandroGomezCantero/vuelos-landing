@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SkyCore Airlines · Salidas y llegadas</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- CABECERA -->
+<header class="topbar">
+    <div class="brand">
+        <img th:src="@{/img/logo.svg}" alt="Logo SkyCore" width="40" height="40">
+        <span>SkyCore Airlines</span>
+    </div>
+    <nav>
+        <a href="#vuelos">Vuelos</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</header>
+
+<!-- BANNER PRINCIPAL -->
+<section class="hero">
+    <img th:src="@{/img/banner.svg}" alt="Banner SkyCore" class="hero-img">
+    <div class="hero-text">
+        <h1>Vuela más lejos, paga menos</h1>
+        <p>Consulta nuestros próximos vuelos y reserva tu próximo destino.</p>
+        <a href="#vuelos" class="btn">Ver vuelos</a>
+    </div>
+</section>
+
+<!-- TABLA DE VUELOS (SELECT) -->
+<main id="vuelos" class="container">
+    <h2>Próximos vuelos</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Hora de salida</th>
+                <th>Origen</th>
+                <th>Hora de llegada</th>
+                <th>Destino</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="v : ${vuelos}">
+                <td th:text="${v.horaSalida}">06:30</td>
+                <td th:text="${v.origen}">Madrid</td>
+                <td th:text="${v.horaLlegada}">08:05</td>
+                <td th:text="${v.destino}">Barcelona</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(vuelos)}">
+                <td colspan="4" class="empty">No hay vuelos disponibles.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<!-- PUBLICIDAD -->
+<section id="ofertas" class="container ads">
+    <h2>Ofertas y publicidad</h2>
+    <div class="ads-grid">
+        <img th:src="@{/img/ad1.svg}" alt="Publicidad: vuelos desde 29 euros">
+        <img th:src="@{/img/ad2.svg}" alt="Publicidad: hoteles con 30% de descuento">
+        <img th:src="@{/img/ad3.svg}" alt="Publicidad: alquiler de coche">
+    </div>
+</section>
+
+<!-- PIE DE PÁGINA -->
+<footer id="contacto">
+    <div class="footer-grid">
+        <div>
+            <h3>SkyCore Airlines</h3>
+            <p>Ejercicio práctico Spring Boot + MySQL.</p>
+        </div>
+        <div>
+            <h3>Contacto</h3>
+            <p>info@skycore.example</p>
+            <p>+34 900 000 000</p>
+        </div>
+        <div>
+            <h3>Síguenos</h3>
+            <div class="social">
+                <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://x.com" target="_blank" rel="noopener">X</a>
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+        </div>
+    </div>
+    <p class="copy">© 2026 SkyCore Airlines · Todos los derechos reservados</p>
+</footer>
+
+</body>
+</html>

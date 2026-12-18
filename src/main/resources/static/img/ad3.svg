@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+  <rect width="400" height="220" rx="14" fill="#ffb703"/>
+  <text x="30" y="80" font-family="Arial" font-size="26" fill="#0b2545">Alquiler de coche</text>
+  <text x="30" y="145" font-family="Arial" font-size="56" font-weight="700" fill="#0b2545">12€/día</text>
+  <text x="30" y="190" font-family="Arial" font-size="18" fill="#0b2545">Recógelo al aterrizar</text>
+</svg>
